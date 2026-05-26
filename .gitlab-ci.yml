@@ -30,9 +30,9 @@ test_job:
     - pwd
     - ls -la coverage
     - cat coverage.out
-artifacts:
+  artifacts:
     paths:
-      - coverage.out
+      coverage.out
     expire_in: 1 week
 
 deploy_job:
