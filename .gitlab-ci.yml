@@ -35,4 +35,20 @@ artifacts:
       - coverage.out
     expire_in: 1 week
 
-
+deploy_job:
+  stage: deploy
+  image: docker:20.10.16
+  services:
+    - docker:20.10.16-dind
+  before_script:
+    - echo "Remove anterior"
+    - PORT_CONTAINERS=$(docker ps --filter "publish=8081" -q)
+    - echo $PORT_CONTAINERS
+    - if [ -n "$PORT_CONTAINERS" ]; then
+docker stop $PORT_CONTAINERS;
+docker rm $PORT_CONTAINERS;
+sleep 5;
+fi
+  script:
+    - echo "Deploying the app"
+    - docker run -d -p 8081:8080 ex-build-dev:latest
