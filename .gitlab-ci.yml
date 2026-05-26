@@ -1,0 +1,38 @@
+variables:
+  DOCKER_TLS_CERTDIR: "/certs"
+  DOCKER_CLIENT_TIMEOUT: 600
+  COMPOSE_HTTP_TIMEOUT: 600
+  DOCKER_BUILDKIT: 0
+  COMPOSE_DOCKER_CLI_BUILD: 0
+
+stages:
+  - build
+  - test1
+  - test2
+  - deploy
+  - notify
+
+build_job:
+  stage: build
+  image: docker:20.10.16
+  services:
+    - docker:20.10.16-dind
+  script:
+    - docker build -t ex-build-dev:latest .
+
+test_job:
+  stage: test1
+  image: golang:1.19
+  script:
+    - echo "Testing the app"
+    - mkdir -p coverage
+    - go test -v -coverprofile=coverage.out -covermode=set ./...
+    - pwd
+    - ls -la coverage
+    - cat coverage.out
+artifacts:
+    paths:
+      - coverage.out
+    expire_in: 1 week
+
+
