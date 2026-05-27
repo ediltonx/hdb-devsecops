@@ -35,6 +35,21 @@ test_job:
       coverage.out
     expire_in: 1 week
 
+code_analysis:
+stage: test2
+image: sonarsource/sonar-scanner-cli:latest
+dependencies:
+- test_job
+script:
+- echo "Verificando artefatos do test_job"
+- pwd
+- ls -la
+- cat coverage.out
+- if [ -f coverage.out ]; then cat coverage.out; else echo "coverage.out
+não encontrado"; fi
+- sonar-scanner -D sonar.go.coverage.reportPaths=coverage.out
+
+
 deploy_job:
   stage: deploy
   image: docker:20.10.16
