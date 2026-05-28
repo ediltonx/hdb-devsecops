@@ -63,8 +63,7 @@ tchan <- true
 select {
 case <-tchan:
 // Servidor iniciou corretamente
-case <-time.After(3 * time.Second): // Corrigido para usar time.After e
-time.Second
+case <-time.After(3 * time.Second): // Corrigido para usar time.After e timeout de 3 segundos
 t.Fatal("Expected server to start but timed out")
 }
 }
