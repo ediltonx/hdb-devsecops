@@ -72,7 +72,7 @@ security_scan:
     - apk add --no-cache curl
     - curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b /usr/local/bin
   script:
-    - trivy image --severity HIGH,CRITICAL reserva-salas
+    - trivy image --exit-code 1 --severity HIGH,CRITICAL reserva-salas
   cache:
     key: ${CI_COMMIT_REF_SLUG}
     paths:
