@@ -10,6 +10,7 @@ stages:
   - test1
   - test2
   - test3
+  - test4
   - deploy
   - notify
 
@@ -79,6 +80,18 @@ security_scan:
       - /root/.cache/trivy
   only:
   - master
+
+dependency_check:
+  stage: test4
+  image: owasp/dependency-check
+  script:
+    - echo "Verificando dependencias"
+    - pwd
+    - ls -la
+    - Dependency-Check Core --project "my-golang-app" --scan . --format "HTML" --out dependency-check-report.html
+    - cat dependency-check-report.html
+    - sonar-scanner -Dsonar.dependencyCheck.htmlReportPath=dependency-check-report.html
+
 
 deploy_job:
   stage: deploy
